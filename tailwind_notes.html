@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Tailwind CSS Tutorial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        customPurple: '#8B5CF6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            padding-bottom: 50px;
+            background-color: #f8f9fa;
+        }
+
+        .practical-codepen {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .practical-title {
+            background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 0.5rem 0.5rem 0 0;
+            margin: -20px -20px 20px -20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .code-snippet {
+            display: none;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            border: 1px solid #444;
+            font-size: 0.875rem;
+        }
+
+        .btn-toggle-code {
+            background-color: #8B5CF6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-toggle-code:hover {
+            background-color: #6D28D9;
+        }
+
+        .btn-toggle-all {
+            background-color: #3B82F6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .btn-toggle-all:hover {
+            background-color: #2563EB;
+        }
+
+        .output-heading {
+            font-weight: bold;
+            color: #10b981;
+            margin-top: 15px;
+            border-bottom: 2px solid #10b981;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .navbar-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-title {
+            color: white;
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .container-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .btn-home {
+            background-color: white;
+            color: #8B5CF6;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-home:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar-sticky">
+        <div class="container-main" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <h1 class="navbar-title">🎨 Tailwind CSS Complete Tutorial</h1>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button class="btn-toggle-all" onclick="toggleAllCode()">Toggle All Code</button>
+                <a href="27.html" class="btn-home">🏠 Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-main">
+
+        <!-- Practical 1: Introduction -->
+        <div id="p1" class="practical-codepen">
+            <div class="practical-title">1. What is Tailwind CSS? - Basic Example</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code1')">Show/Hide Code</button>
+            <div id="code1" class="code-snippet">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="bg-gray-200 p-4"&gt;
+        &lt;h2 class="font-bold text-lg"&gt;Lizard&lt;/h2&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="bg-gray-200 p-4 rounded">
+                <h2 class="font-bold text-lg">Lizard</h2>
+            </div>
+            <div class="mt-4 bg-white p-4 rounded border">
+                <p class="font-semibold mb-2">What is Tailwind CSS?</p>
+                <ul class="list-disc ml-5 space-y-1 text-sm">
+                    <li>Utility-first CSS framework for rapidly building custom user interfaces</li>
+                    <li>Created in 2017 by Adam Wathan and Steve Schoger</li>
+                    <li>Unlike Bootstrap, doesn't come with prebuilt components</li>
+                    <li>Highly customizable and responsive design-friendly</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Practical 2: Padding -->
+        <div id="p2" class="practical-codepen">
+            <div class="practical-title">2. Padding (All Sides & Directional)</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code2')">Show/Hide Code</button>
+            <div id="code2" class="code-snippet">&lt;!-- All sides padding --&gt;
+&lt;div class="p-8 bg-purple-300"&gt;p-8&lt;/div&gt;
+
+&lt;!-- Individual sides --&gt;
+&lt;div class="pt-6 pr-4 pb-8 pl-2 bg-blue-300"&gt;pt-6 pr-4 pb-8 pl-2&lt;/div&gt;
+
+&lt;!-- Horizontal padding --&gt;
+&lt;div class="px-8 bg-green-300"&gt;px-8&lt;/div&gt;
+
+&lt;!-- Vertical padding --&gt;
+&lt;div class="py-8 bg-yellow-300"&gt;py-8&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-8 bg-purple-300 rounded text-center">p-8 (All sides)</div>
+                <div class="pt-6 pr-4 pb-8 pl-2 bg-blue-300 rounded text-center">pt-6 pr-4 pb-8 pl-2</div>
+                <div class="px-8 bg-green-300 rounded text-center">px-8 (Horizontal)</div>
+                <div class="py-8 bg-yellow-300 rounded text-center">py-8 (Vertical)</div>
+            </div>
+        </div>
+
+        <!-- Practical 3: Margin -->
+        <div id="p3" class="practical-codepen">
+            <div class="practical-title">3. Margin (Auto & Negative)</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code3')">Show/Hide Code</button>
+            <div id="code3" class="code-snippet">&lt;!-- Centered with auto margin --&gt;
+&lt;div class="mx-auto w-64 bg-blue-300"&gt;Centered with mx-auto&lt;/div&gt;
+
+&lt;!-- Top margin --&gt;
+&lt;div class="mt-4 bg-red-300"&gt;mt-4&lt;/div&gt;
+
+&lt;!-- Negative margin --&gt;
+&lt;div class="-mt-2 bg-green-300"&gt;Negative margin: -mt-2&lt;/div&gt;
+
+&lt;!-- Margin on all sides --&gt;
+&lt;div class="m-6 bg-red-400"&gt;m-6&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="bg-gray-100 p-4 rounded">
+                <div class="mx-auto w-64 bg-blue-300 p-4 rounded mb-4 text-center">Centered with mx-auto</div>
+                <div class="mt-4 bg-red-300 p-4 rounded text-center">mt-4</div>
+                <div class="-mt-2 bg-green-300 p-4 rounded text-center">Negative margin: -mt-2</div>
+                <div class="m-6 bg-yellow-400 p-4 text-center rounded">m-6 (All sides)</div>
+            </div>
+        </div>
+
+        <!-- Practical 4: Width & Height -->
+        <div id="p4" class="practical-codepen">
+            <div class="practical-title">4. Width & Height Sizing</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code4')">Show/Hide Code</button>
+            <div id="code4" class="code-snippet">&lt;!-- Fixed widths --&gt;
+&lt;div class="w-96 bg-blue-500"&gt;w-96&lt;/div&gt;
+&lt;div class="w-64 bg-blue-500"&gt;w-64&lt;/div&gt;
+&lt;div class="w-48 bg-blue-500"&gt;w-48&lt;/div&gt;
+
+&lt;!-- Percentage widths --&gt;
+&lt;div class="w-full bg-purple-400"&gt;w-full (100%)&lt;/div&gt;
+&lt;div class="w-1/2 bg-purple-400"&gt;w-1/2 (50%)&lt;/div&gt;
+&lt;div class="w-1/3 bg-purple-400"&gt;w-1/3 (33.33%)&lt;/div&gt;
+
+&lt;!-- Heights --&gt;
+&lt;div class="h-64 w-24 bg-green-500"&gt;h-64&lt;/div&gt;
+&lt;div class="h-48 w-24 bg-green-500"&gt;h-48&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-3">
+                <div class="w-96 bg-blue-500 text-white p-4 rounded">w-96</div>
+                <div class="w-64 bg-blue-500 text-white p-4 rounded">w-64</div>
+                <div class="w-48 bg-blue-500 text-white p-4 rounded">w-48</div>
+                <div class="w-full bg-purple-400 p-2 text-white rounded">w-full (100%)</div>
+                <div class="w-1/2 bg-purple-400 p-2 text-white rounded">w-1/2 (50%)</div>
+                <div class="w-1/3 bg-purple-400 p-2 text-white rounded">w-1/3 (33.33%)</div>
+                <div class="flex gap-4 items-end">
+                    <div class="h-64 w-24 bg-green-500 text-white flex items-center justify-center rounded">h-64</div>
+                    <div class="h-48 w-24 bg-green-500 text-white flex items-center justify-center rounded">h-48</div>
+                    <div class="h-32 w-24 bg-green-500 text-white flex items-center justify-center rounded">h-32</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 5: Typography - Font Size & Weight -->
+        <div id="p5" class="practical-codepen">
+            <div class="practical-title">5. Typography - Font Size & Weight</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code5')">Show/Hide Code</button>
+            <div id="code5" class="code-snippet">&lt;!-- Font Sizes --&gt;
+&lt;p class="text-xs"&gt;Extra Small&lt;/p&gt;
+&lt;p class="text-sm"&gt;Small&lt;/p&gt;
+&lt;p class="text-base"&gt;Base&lt;/p&gt;
+&lt;p class="text-lg"&gt;Large&lt;/p&gt;
+&lt;p class="text-xl"&gt;Extra Large&lt;/p&gt;
+&lt;p class="text-2xl"&gt;2X Large&lt;/p&gt;
+&lt;p class="text-5xl"&gt;5X Large&lt;/p&gt;
+
+&lt;!-- Font Weights --&gt;
+&lt;p class="font-light"&gt;font-light&lt;/p&gt;
+&lt;p class="font-normal"&gt;font-normal&lt;/p&gt;
+&lt;p class="font-medium"&gt;font-medium&lt;/p&gt;
+&lt;p class="font-semibold"&gt;font-semibold&lt;/p&gt;
+&lt;p class="font-bold"&gt;font-bold&lt;/p&gt;
+&lt;p class="font-extrabold"&gt;font-extrabold&lt;/p&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded">
+                    <p class="font-semibold mb-2">Font Sizes:</p>
+                    <p class="text-xs">text-xs - Extra Small</p>
+                    <p class="text-sm">text-sm - Small</p>
+                    <p class="text-base">text-base - Base</p>
+                    <p class="text-lg">text-lg - Large</p>
+                    <p class="text-xl">text-xl - Extra Large</p>
+                    <p class="text-2xl">text-2xl - 2X Large</p>
+                    <p class="text-5xl">text-5xl</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded">
+                    <p class="font-semibold mb-2">Font Weights:</p>
+                    <p class="font-light text-xl">font-light</p>
+                    <p class="font-normal text-xl">font-normal</p>
+                    <p class="font-medium text-xl">font-medium</p>
+                    <p class="font-semibold text-xl">font-semibold</p>
+                    <p class="font-bold text-xl">font-bold</p>
+                    <p class="font-extrabold text-xl">font-extrabold</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 6: Text Alignment & Transform -->
+        <div id="p6" class="practical-codepen">
+            <div class="practical-title">6. Text Alignment & Transform</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code6')">Show/Hide Code</button>
+            <div id="code6" class="code-snippet">&lt;!-- Text Alignment --&gt;
+&lt;p class="text-left"&gt;text-left&lt;/p&gt;
+&lt;p class="text-center"&gt;text-center&lt;/p&gt;
+&lt;p class="text-right"&gt;text-right&lt;/p&gt;
+
+&lt;!-- Text Decoration --&gt;
+&lt;p class="underline"&gt;underline&lt;/p&gt;
+&lt;p class="line-through"&gt;line-through&lt;/p&gt;
+
+&lt;!-- Text Transform --&gt;
+&lt;p class="uppercase"&gt;uppercase text&lt;/p&gt;
+&lt;p class="lowercase"&gt;LOWERCASE TEXT&lt;/p&gt;
+&lt;p class="capitalize"&gt;capitalize each word&lt;/p&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-3 bg-gray-50 p-4 rounded">
+                <div>
+                    <p class="font-semibold mb-2">Text Alignment:</p>
+                    <p class="text-left bg-white p-2 rounded">text-left</p>
+                    <p class="text-center bg-white p-2 rounded mt-1">text-center</p>
+                    <p class="text-right bg-white p-2 rounded mt-1">text-right</p>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">Text Decoration:</p>
+                    <p class="underline text-xl">underline</p>
+                    <p class="line-through text-xl">line-through</p>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">Text Transform:</p>
+                    <p class="uppercase text-xl">uppercase text</p>
+                    <p class="lowercase text-xl">LOWERCASE TEXT</p>
+                    <p class="capitalize text-xl">capitalize each word</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 7: Colors -->
+        <div id="p7" class="practical-codepen">
+            <div class="practical-title">7. Text & Background Colors</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code7')">Show/Hide Code</button>
+            <div id="code7" class="code-snippet">&lt;!-- Text Colors --&gt;
+&lt;p class="text-red-500"&gt;Red Text&lt;/p&gt;
+&lt;p class="text-blue-600"&gt;Blue Text&lt;/p&gt;
+&lt;p class="text-green-500"&gt;Green Text&lt;/p&gt;
+
+&lt;!-- Background Colors --&gt;
+&lt;div class="bg-red-500 text-white"&gt;bg-red-500&lt;/div&gt;
+&lt;div class="bg-blue-600 text-white"&gt;bg-blue-600&lt;/div&gt;
+&lt;div class="bg-green-500 text-white"&gt;bg-green-500&lt;/div&gt;
+&lt;div class="bg-yellow-400"&gt;bg-yellow-400&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-3">
+                <div class="bg-gray-50 p-4 rounded">
+                    <p class="font-semibold mb-2">Text Colors:</p>
+                    <p class="text-red-500 font-bold text-xl">text-red-500</p>
+                    <p class="text-blue-600 font-bold text-xl">text-blue-600</p>
+                    <p class="text-green-500 font-bold text-xl">text-green-500</p>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">Background Colors:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-red-500 p-4 text-white text-center rounded">bg-red-500</div>
+                        <div class="bg-blue-600 p-4 text-white text-center rounded">bg-blue-600</div>
+                        <div class="bg-green-500 p-4 text-white text-center rounded">bg-green-500</div>
+                        <div class="bg-yellow-400 p-4 text-center rounded">bg-yellow-400</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 8: Gradient Backgrounds -->
+        <div id="p8" class="practical-codepen">
+            <div class="practical-title">8. Gradient Backgrounds</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code8')">Show/Hide Code</button>
+            <div id="code8" class="code-snippet">&lt;!-- Gradient to right --&gt;
+&lt;div class="bg-gradient-to-r from-yellow-400 via-pink-500 to-blue-500"&gt;
+    Gradient Right
+&lt;/div&gt;
+
+&lt;!-- Gradient to top --&gt;
+&lt;div class="bg-gradient-to-t from-indigo-600"&gt;
+    Gradient Top
+&lt;/div&gt;
+
+&lt;!-- Gradient diagonal --&gt;
+&lt;div class="bg-gradient-to-tr from-pink-500 to-yellow-500"&gt;
+    Gradient Diagonal
+&lt;/div&gt;
+
+&lt;!-- Gradient Text --&gt;
+&lt;h1 class="text-6xl bg-gradient-to-r from-blue-600 to-indigo-400 text-transparent bg-clip-text"&gt;
+    Gradient Text
+&lt;/h1&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-4">
+                <div class="h-24 bg-gradient-to-r from-yellow-400 via-pink-500 to-blue-500 rounded flex items-center justify-center text-white font-bold">
+                    bg-gradient-to-r from-yellow-400 via-pink-500 to-blue-500
+                </div>
+                <div class="h-24 bg-gradient-to-t from-indigo-600 rounded flex items-center justify-center text-white font-bold">
+                    bg-gradient-to-t from-indigo-600
+                </div>
+                <div class="h-24 bg-gradient-to-tr from-pink-500 to-yellow-500 rounded flex items-center justify-center text-white font-bold">
+                    bg-gradient-to-tr from-pink-500 to-yellow-500
+                </div>
+                <h1 class="text-6xl bg-gradient-to-r from-blue-600 via-green-500 to-indigo-400 inline-block text-transparent bg-clip-text font-bold">
+                    Gradient Text
+                </h1>
+            </div>
+        </div>
+
+        <!-- Practical 9: Borders -->
+        <div id="p9" class="practical-codepen">
+            <div class="practical-title">9. Borders & Border Radius</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code9')">Show/Hide Code</button>
+            <div id="code9" class="code-snippet">&lt;!-- Border Width --&gt;
+&lt;div class="border p-4"&gt;border (1px)&lt;/div&gt;
+&lt;div class="border-2 p-4"&gt;border-2&lt;/div&gt;
+&lt;div class="border-4 p-4"&gt;border-4&lt;/div&gt;
+
+&lt;!-- Border Colors --&gt;
+&lt;div class="border-4 border-blue-700"&gt;border-blue-700&lt;/div&gt;
+&lt;div class="border-4 border-red-500"&gt;border-red-500&lt;/div&gt;
+
+&lt;!-- Border Styles --&gt;
+&lt;div class="border-4 border-dashed"&gt;border-dashed&lt;/div&gt;
+&lt;div class="border-4 border-dotted"&gt;border-dotted&lt;/div&gt;
+
+&lt;!-- Border Radius --&gt;
+&lt;div class="rounded-lg"&gt;rounded-lg&lt;/div&gt;
+&lt;div class="rounded-xl"&gt;rounded-xl&lt;/div&gt;
+&lt;div class="rounded-full"&gt;rounded-full&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-4">
+                <div>
+                    <p class="font-semibold mb-2">Border Width:</p>
+                    <div class="space-y-2">
+                        <div class="border p-4 border-blue-700">border (1px)</div>
+                        <div class="border-2 p-4 border-blue-700">border-2</div>
+                        <div class="border-4 p-4 border-blue-700">border-4</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">Border Styles:</p>
+                    <div class="space-y-2">
+                        <div class="border-4 border-blue-600 border-dashed p-4">border-dashed</div>
+                        <div class="border-4 border-blue-600 border-dotted p-4">border-dotted</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">Border Radius:</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="border-2 border-blue-600 bg-red-400 rounded-lg p-4 text-center">rounded-lg</div>
+                        <div class="border-2 border-blue-600 bg-yellow-300 rounded-xl p-4 text-center">rounded-xl</div>
+                        <div class="border-2 border-blue-600 bg-purple-300 rounded-full p-4 text-center">rounded-full</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 10: Flexbox -->
+        <div id="p10" class="practical-codepen">
+            <div class="practical-title">10. Flexbox Layout</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code10')">Show/Hide Code</button>
+            <div id="code10" class="code-snippet">&lt;!-- Flex Direction --&gt;
+&lt;div class="flex flex-row"&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="flex flex-col"&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Justify Content --&gt;
+&lt;div class="flex justify-between"&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="flex justify-center"&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-4">
+                <div>
+                    <p class="font-semibold mb-2">flex-row:</p>
+                    <div class="flex flex-row bg-gray-800 p-4 gap-2 rounded">
+                        <div class="p-4 bg-red-400 rounded">1</div>
+                        <div class="p-4 bg-yellow-400 rounded">2</div>
+                        <div class="p-4 bg-green-300 rounded">3</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">flex-col:</p>
+                    <div class="inline-flex flex-col bg-gray-800 p-4 gap-2 rounded">
+                        <div class="p-4 bg-red-400 rounded">1</div>
+                        <div class="p-4 bg-yellow-400 rounded">2</div>
+                        <div class="p-4 bg-green-300 rounded">3</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">justify-between:</p>
+                    <div class="flex justify-between bg-gray-800 p-4 rounded">
+                        <div class="p-4 bg-red-400 rounded">1</div>
+                        <div class="p-4 bg-yellow-400 rounded">2</div>
+                        <div class="p-4 bg-green-300 rounded">3</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">justify-center:</p>
+                    <div class="flex justify-center bg-gray-800 p-4 gap-2 rounded">
+                        <div class="p-4 bg-red-400 rounded">1</div>
+                        <div class="p-4 bg-yellow-400 rounded">2</div>
+                        <div class="p-4 bg-green-300 rounded">3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 11: Grid Layout -->
+        <div id="p11" class="practical-codepen">
+            <div class="practical-title">11. Grid Layout</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code11')">Show/Hide Code</button>
+            <div id="code11" class="code-snippet">&lt;!-- Grid Columns --&gt;
+&lt;div class="grid grid-cols-3 gap-2"&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+    &lt;div&gt;5&lt;/div&gt;
+    &lt;div&gt;6&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="grid grid-cols-4 gap-4"&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-6">
+                <div>
+                    <p class="font-semibold mb-2">grid-cols-3 gap-2:</p>
+                    <div class="grid grid-cols-3 gap-2 p-4 bg-gray-100 rounded">
+                        <div class="bg-blue-500 h-16 flex items-center justify-center text-white rounded">1</div>
+                        <div class="bg-blue-500 h-16 flex items-center justify-center text-white rounded">2</div>
+                        <div class="bg-blue-500 h-16 flex items-center justify-center text-white rounded">3</div>
+                        <div class="bg-blue-500 h-16 flex items-center justify-center text-white rounded">4</div>
+                        <div class="bg-blue-500 h-16 flex items-center justify-center text-white rounded">5</div>
+                        <div class="bg-blue-500 h-16 flex items-center justify-center text-white rounded">6</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">grid-cols-4 gap-4:</p>
+                    <div class="grid grid-cols-4 gap-4 p-4 bg-gray-100 rounded">
+                        <div class="bg-green-500 h-16 flex items-center justify-center text-white rounded">1</div>
+                        <div class="bg-green-500 h-16 flex items-center justify-center text-white rounded">2</div>
+                        <div class="bg-green-500 h-16 flex items-center justify-center text-white rounded">3</div>
+                        <div class="bg-green-500 h-16 flex items-center justify-center text-white rounded">4</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 12: Shadow Effects -->
+        <div id="p12" class="practical-codepen">
+            <div class="practical-title">12. Box Shadow Effects</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code12')">Show/Hide Code</button>
+            <div id="code12" class="code-snippet">&lt;div class="shadow-sm"&gt;Small Shadow&lt;/div&gt;
+&lt;div class="shadow"&gt;Default Shadow&lt;/div&gt;
+&lt;div class="shadow-md"&gt;Medium Shadow&lt;/div&gt;
+&lt;div class="shadow-lg"&gt;Large Shadow&lt;/div&gt;
+&lt;div class="shadow-xl"&gt;Extra Large Shadow&lt;/div&gt;
+&lt;div class="shadow-2xl"&gt;2XL Shadow&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="grid md:grid-cols-3 gap-6 p-4 bg-gray-100 rounded">
+                <div class="h-24 w-full bg-white shadow-sm flex items-center justify-center rounded">shadow-sm</div>
+                <div class="h-24 w-full bg-white shadow flex items-center justify-center rounded">shadow</div>
+                <div class="h-24 w-full bg-white shadow-md flex items-center justify-center rounded">shadow-md</div>
+                <div class="h-24 w-full bg-white shadow-lg flex items-center justify-center rounded">shadow-lg</div>
+                <div class="h-24 w-full bg-white shadow-xl flex items-center justify-center rounded">shadow-xl</div>
+                <div class="h-24 w-full bg-white shadow-2xl flex items-center justify-center rounded">shadow-2xl</div>
+            </div>
+        </div>
+
+        <!-- Practical 13: Hover & Transitions -->
+        <div id="p13" class="practical-codepen">
+            <div class="practical-title">13. Hover Effects & Transitions</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code13')">Show/Hide Code</button>
+            <div id="code13" class="code-snippet">&lt;!-- Hover Background --&gt;
+&lt;button class="bg-blue-500 hover:bg-blue-700 text-white px-6 py-3 rounded transition"&gt;
+    Hover Me
+&lt;/button&gt;
+
+&lt;!-- Hover Scale --&gt;
+&lt;div class="transform hover:scale-110 transition-transform"&gt;
+    Scale on Hover
+&lt;/div&gt;
+
+&lt;!-- Complex Transition --&gt;
+&lt;button class="bg-black text-white px-10 py-4 hover:bg-white hover:text-black hover:border-2 hover:border-black rounded transition-all duration-500"&gt;
+    Complex Hover
+&lt;/button&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="flex gap-4 items-center flex-wrap bg-gray-100 p-6 rounded">
+                <button class="bg-blue-500 hover:bg-blue-700 text-white px-6 py-3 rounded transition">
+                    Hover Me
+                </button>
+                <div class="bg-green-500 text-white px-6 py-3 rounded transform hover:scale-110 transition-transform cursor-pointer">
+                    Scale on Hover
+                </div>
+                <button class="bg-black text-white px-10 py-4 hover:bg-white hover:text-black hover:border-2 hover:border-black rounded transition-all duration-500">
+                    Complex Hover
+                </button>
+            </div>
+        </div>
+
+        <!-- Practical 14: Animations -->
+        <div id="p14" class="practical-codepen">
+            <div class="practical-title">14. Built-in Animations</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code14')">Show/Hide Code</button>
+            <div id="code14" class="code-snippet">&lt;div class="animate-bounce"&gt;Bounce&lt;/div&gt;
+&lt;div class="animate-spin"&gt;Spin&lt;/div&gt;
+&lt;div class="animate-pulse"&gt;Pulse&lt;/div&gt;
+&lt;div class="animate-ping"&gt;Ping&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="grid md:grid-cols-2 gap-6 p-4 bg-gray-100 rounded">
+                <div class="w-32 h-32 rounded-full bg-blue-500 animate-bounce text-white flex items-center justify-center font-bold">
+                    Bounce
+                </div>
+                <div class="w-32 h-32 bg-red-500 animate-spin text-white flex items-center justify-center font-bold">
+                    Spin
+                </div>
+                <div class="w-32 h-32 bg-green-500 animate-pulse text-white flex items-center justify-center font-bold">
+                    Pulse
+                </div>
+                <div class="w-32 h-32 bg-purple-500 animate-ping text-white flex items-center justify-center font-bold">
+                    Ping
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 15: Responsive Design -->
+        <div id="p15" class="practical-codepen">
+            <div class="practical-title">15. Responsive Design (Breakpoints)</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code15')">Show/Hide Code</button>
+            <div id="code15" class="code-snippet">&lt;!-- Responsive Colors --&gt;
+&lt;div class="bg-red-400 md:bg-green-400 lg:bg-blue-400"&gt;
+    Resize browser to see color change
+&lt;/div&gt;
+
+&lt;!-- Responsive Grid --&gt;
+&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Responsive Width --&gt;
+&lt;img class="w-16 md:w-32 lg:w-48" src="..."&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-4">
+                <div class="bg-red-400 md:bg-green-400 lg:bg-blue-400 p-6 rounded text-white font-bold text-center">
+                    Resize browser: Red (mobile) → Green (tablet) → Blue (desktop)
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-indigo-500 text-white p-6 rounded text-center font-bold">1</div>
+                    <div class="bg-indigo-500 text-white p-6 rounded text-center font-bold">2</div>
+                    <div class="bg-indigo-500 text-white p-6 rounded text-center font-bold">3</div>
+                    <div class="bg-indigo-500 text-white p-6 rounded text-center font-bold">4</div>
+                </div>
+                <p class="text-sm text-gray-600 bg-white p-3 rounded">
+                    <strong>Breakpoints:</strong> sm (640px), md (768px), lg (1024px), xl (1280px), 2xl (1536px)
+                </p>
+            </div>
+        </div>
+
+        <!-- Practical 16: Product Card Example -->
+        <div id="p16" class="practical-codepen">
+            <div class="practical-title">16. Real-World Example: Product Card</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code16')">Show/Hide Code</button>
+            <div id="code16" class="code-snippet">&lt;div class="bg-white rounded-lg shadow-lg hover:shadow-2xl transition-all"&gt;
+    &lt;div class="w-full h-64 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-6xl"&gt;
+        👟
+    &lt;/div&gt;
+    &lt;div class="p-4"&gt;
+        &lt;h2 class="text-xl font-semibold text-center"&gt;Premium Shoes&lt;/h2&gt;
+        &lt;p class="text-center text-gray-600"&gt;Comfortable running shoes&lt;/p&gt;
+        &lt;p class="text-blue-700 text-center text-3xl font-bold p-2"&gt;₹ 4200&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class="w-full bg-blue-700 p-4 text-white hover:bg-blue-800 transition"&gt;
+        Add to Cart
+    &lt;/button&gt;
+&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg hover:shadow-2xl transition-all">
+                    <div class="w-full h-64 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-6xl rounded-t-lg">
+                        👟
+                    </div>
+                    <div class="p-4">
+                        <h2 class="text-xl font-semibold text-center">Premium Shoes</h2>
+                        <p class="text-center text-gray-600">Comfortable running shoes</p>
+                        <p class="text-blue-700 text-center text-3xl font-bold p-2">₹ 4200</p>
+                    </div>
+                    <button class="w-full bg-blue-700 p-4 text-white hover:bg-blue-800 transition rounded-b-lg">
+                        Add to Cart
+                    </button>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg hover:shadow-2xl transition-all">
+                    <div class="w-full h-64 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white text-6xl rounded-t-lg">
+                        👟
+                    </div>
+                    <div class="p-4">
+                        <h2 class="text-xl font-semibold text-center">Sport Edition</h2>
+                        <p class="text-center text-gray-600">Athletic performance</p>
+                        <p class="text-green-700 text-center text-3xl font-bold p-2">₹ 3800</p>
+                    </div>
+                    <button class="w-full bg-green-700 p-4 text-white hover:bg-green-800 transition rounded-b-lg">
+                        Add to Cart
+                    </button>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg hover:shadow-2xl transition-all">
+                    <div class="w-full h-64 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white text-6xl rounded-t-lg">
+                        👟
+                    </div>
+                    <div class="p-4">
+                        <h2 class="text-xl font-semibold text-center">Limited Edition</h2>
+                        <p class="text-center text-gray-600">Exclusive design</p>
+                        <p class="text-purple-700 text-center text-3xl font-bold p-2">₹ 5500</p>
+                    </div>
+                    <button class="w-full bg-purple-700 p-4 text-white hover:bg-purple-800 transition rounded-b-lg">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical 17: Navbar Example -->
+        <div id="p17" class="practical-codepen">
+            <div class="practical-title">17. Responsive Navbar</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code17')">Show/Hide Code</button>
+            <div id="code17" class="code-snippet">&lt;nav class="bg-black p-4"&gt;
+    &lt;div class="flex justify-between items-center"&gt;
+        &lt;div class="text-red-700 text-xl font-bold"&gt;
+            &lt;a href="#"&gt;Logo&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div class="space-x-6"&gt;
+            &lt;a href="#" class="font-extrabold text-white hover:text-red-800"&gt;Home&lt;/a&gt;
+            &lt;a href="#" class="font-extrabold text-white hover:text-red-800"&gt;About&lt;/a&gt;
+            &lt;a href="#" class="font-extrabold text-white hover:text-red-800"&gt;Services&lt;/a&gt;
+            &lt;a href="#" class="font-extrabold text-white hover:text-red-800"&gt;Contact&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;a href="#" class="border-2 p-2 bg-white rounded-xl border-red-900 text-red-900 font-extrabold"&gt;
+                Login
+            &lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;</div>
+            <div class="output-heading">Output:</div>
+            <nav class="bg-black p-4 rounded">
+                <div class="flex justify-between items-center flex-wrap gap-4">
+                    <div class="text-red-700 text-xl font-bold">
+                        <a href="#">Logo</a>
+                    </div>
+                    <div class="space-x-6">
+                        <a href="#" class="font-extrabold text-white hover:text-red-800">Home</a>
+                        <a href="#" class="font-extrabold text-white hover:text-red-800">About</a>
+                        <a href="#" class="font-extrabold text-white hover:text-red-800">Services</a>
+                        <a href="#" class="font-extrabold text-white hover:text-red-800">Contact</a>
+                    </div>
+                    <div>
+                        <a href="#" class="border-2 p-2 bg-white rounded-xl border-red-900 text-red-900 font-extrabold">
+                            Login
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Practical 18: Custom Arbitrary Values -->
+        <div id="p18" class="practical-codepen">
+            <div class="practical-title">18. Arbitrary Values & Customization</div>
+            <button class="btn-toggle-code" onclick="toggleCode('code18')">Show/Hide Code</button>
+            <div id="code18" class="code-snippet">&lt;!-- Arbitrary Values with Square Brackets --&gt;
+&lt;div class="h-[350px] bg-yellow-300"&gt;
+    &lt;div class="h-1/2 bg-blue-300 text-[90px] text-red-500"&gt;
+        Custom Size
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Custom Color --&gt;
+&lt;p class="text-[#50d71e]"&gt;Custom Hex Color&lt;/p&gt;
+
+&lt;!-- Using Tailwind Config --&gt;
+&lt;script&gt;
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                customPurple: '#8B5CF6',
+            }
+        }
+    }
+}
+&lt;/script&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="space-y-4">
+                <div class="h-[350px] bg-yellow-300 p-5 rounded">
+                    <div class="h-1/2 bg-blue-300 text-[90px] text-red-500 text-center flex items-center justify-center rounded">
+                        Custom
+                    </div>
+                    <div class="h-1/4 bg-rose-300 text-[90px] text-green-500 text-right flex items-center justify-end pr-4 rounded mt-2">
+                        Size
+                    </div>
+                </div>
+                <p class="text-[#50d71e] text-3xl font-bold">Custom Hex Color: #50d71e</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="bg-gradient-to-r from-purple-600 to-blue-600 text-white p-8 mt-16">
+        <div class="container-main text-center">
+            <h3 class="text-2xl font-bold mb-4">Tailwind CSS Complete Tutorial</h3>
+            <p class="mb-4">Comprehensive guide with code examples and live outputs</p>
+            <p class="mt-6 text-sm">Created with ❤️ using Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleCode(id) {
+            var x = document.getElementById(id);
+            if (x.style.display === "block") {
+                x.style.display = "none";
+            } else {
+                x.style.display = "block";
+            }
+        }
+
+        function toggleAllCode() {
+            var els = document.getElementsByClassName("code-snippet");
+            for (var i = 0; i < els.length; i++) {
+                if (els[i].style.display === "block") {
+                    els[i].style.display = "none";
+                } else {
+                    els[i].style.display = "block";
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSD Practical Solutions (Page 61-62)</title>
+    <!-- Bootstrap 5 CDN for the main layout and Bootstrap practicals -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <!-- Optional for icons -->
+    <style>
+        body {
+            padding-bottom: 50px;
+            background-color: #f8f9fa;
+        }
+
+        .practical-codepen {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .practical-title {
+            background-color: #0d6efd;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 0.5rem 0.5rem 0 0;
+            margin: -20px -20px 20px -20px;
+            font-weight: bold;
+        }
+
+        .code-snippet {
+            display: none;
+            /* Hidden by default */
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin-top: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            border: 1px solid #444;
+        }
+
+        .btn-toggle-code {
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .output-heading {
+            font-weight: bold;
+            color: #198754;
+            margin-top: 15px;
+            border-bottom: 2px solid #198754;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Custom Styles for Specific Practicals */
+        /* Practical 5 & 6 SVG */
+        svg {
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        /* Practical 8 Table */
+        .prac8-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .prac8-table td,
+        .prac8-table th {
+            border: 1px solid #333;
+            padding: 8px;
+        }
+
+        .prac8-table tr:nth-child(even) {
+            background-color: lightgreen;
+        }
+
+        .prac8-table tr:nth-child(odd) {
+            background-color: yellow;
+        }
+
+        /* Practical 9 Links */
+        .prac9-link {
+            color: blue;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            padding: 5px;
+        }
+
+        .prac9-link:hover {
+            background-color: yellow;
+        }
+
+        /* Practical 10 Animation */
+        .move-left-box {
+            width: 50px;
+            height: 50px;
+            background-color: red;
+            position: relative;
+            animation: moveLeft 3s infinite alternate;
+        }
+
+        @keyframes moveLeft {
+            from {
+                left: 0;
+            }
+
+            to {
+                left: 90%;
+            }
+        }
+
+        /* Practical 11 Transforms */
+        .transform-box {
+            width: 60px;
+            height: 60px;
+            background-color: orange;
+            margin: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            transition: transform 0.5s;
+        }
+
+        .transform-box:hover.rotate {
+            transform: rotate(45deg);
+        }
+
+        .transform-box:hover.scale {
+            transform: scale(1.5);
+        }
+
+        .transform-box:hover.scaleX {
+            transform: scaleX(1.5);
+        }
+
+        .transform-box:hover.scaleY {
+            transform: scaleY(1.5);
+        }
+
+        /* Practical 12 Pagination */
+        .custom-pagination {
+            display: inline-block;
+        }
+
+        .custom-pagination a {
+            color: black;
+            float: left;
+            padding: 8px 16px;
+            text-decoration: none;
+            border: 1px solid #ddd;
+        }
+
+        .custom-pagination a.active {
+            background-color: #4CAF50;
+            color: white;
+            border: 1px solid #4CAF50;
+        }
+
+        .custom-pagination a:hover:not(.active) {
+            background-color: #ddd;
+        }
+
+        /* Practical 20 Mouse Events */
+        #mouseHeading {
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        #mouseDemoArea {
+            padding: 20px;
+            border: 1px dashed grey;
+            margin-top: 10px;
+            transition: background 0.5s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">IPE FSD Solutions</a>
+            <div class="d-flex">
+                <button class="btn btn-outline-light btn-sm me-2" onclick="toggleAllCode()">Toggle All Code</button>
+                <a href="27.html" class="btn btn-outline-light btn-sm">🏠 Home</a>
+            </div>
+            <div class="navbar-nav overflow-auto ms-auto">
+                <a class="nav-link" href="#p1">1.Table</a>
+                <a class="nav-link" href="#p3">3.Form</a>
+                <a class="nav-link" href="#p5">5.SVG</a>
+                <a class="nav-link" href="#p10">10.Anim</a>
+                <a class="nav-link" href="#p15">15.BS</a>
+                <a class="nav-link" href="#p18">18.JS</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="alert alert-info">
+            <strong>Note:</strong> Solutions for Practical Titles from Page 61-62. Code is displayed before the output.
+        </div>
+
+        <!-- Practical 1 -->
+        <div id="p1" class="practical-codepen">
+            <div class="practical-title">1. Irregular Table Design</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code1')">Show/Hide Code</button>
+            <div id="code1" class="code-snippet">&lt;table class="table table-bordered border-primary text-center"&gt;
+                &lt;thead&gt;
+                &lt;tr&gt;&lt;th&gt;Position&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;City&lt;/th&gt;&lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                &lt;tr&gt;
+                &lt;td&gt;Sales&lt;/td&gt;
+                &lt;td&gt;I. Hawthorn&lt;br&gt;Shield&lt;/td&gt;
+                &lt;td&gt;A. UK&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                &lt;td&gt;Manager&lt;/td&gt;
+                &lt;td&gt;II. Green Shield&lt;/td&gt;
+                &lt;td&gt;B. Netherland&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;/tbody&gt;
+                &lt;/table&gt;</div>
+            <div class="output-heading">Output:</div>
+            <table class="table table-bordered border-primary text-center">
+                <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Name</th>
+                        <th>City</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sales</td>
+                        <td>I. Hawthorn<br>Shield</td>
+                        <td>A. UK</td>
+                    </tr>
+                    <tr>
+                        <td>Manager</td>
+                        <td>II. Green Shield</td>
+                        <td>B. Netherland</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Practical 2 -->
+        <div id="p2" class="practical-codepen">
+            <div class="practical-title">2. Complex Colspan/Rowspan Table</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code2')">Show/Hide Code</button>
+            <div id="code2" class="code-snippet">&lt;table class="table table-bordered border-dark text-center"&gt;
+                &lt;tr&gt;
+                &lt;td
+                rowspan="2"&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;td&gt;D&lt;/td&gt;&lt;td
+                rowspan="2"&gt;E&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                &lt;td&gt;F&lt;/td&gt;&lt;td&gt;G&lt;/td&gt;&lt;td&gt;I&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                &lt;td
+                rowspan="2"&gt;O&lt;/td&gt;&lt;td&gt;J&lt;/td&gt;&lt;td&gt;K&lt;/td&gt;&lt;td&gt;H&lt;/td&gt;&lt;td
+                rowspan="2"&gt;L&lt;/td&gt;&lt;td&gt;M&lt;/td&gt;&lt;td&gt;N&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                &lt;td colspan="3"&gt;P&lt;/td&gt;&lt;td colspan="2"&gt;Q&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;/table&gt;</div>
+            <div class="output-heading">Output:</div>
+            <table class="table table-bordered border-dark text-center">
+                <tr>
+                    <td rowspan="2">A</td>
+                    <td>B</td>
+                    <td>C</td>
+                    <td>D</td>
+                    <td rowspan="2">E</td>
+                </tr>
+                <tr>
+                    <td>F</td>
+                    <td>G</td>
+                    <td>I</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">O</td>
+                    <td>J</td>
+                    <td>K</td>
+                    <td>H</td>
+                    <td rowspan="2">L</td>
+                    <td>M</td>
+                    <td>N</td>
+                </tr>
+                <tr>
+                    <td colspan="3">P</td>
+                    <td colspan="2">Q</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Practical 3 -->
+        <div id="p3" class="practical-codepen">
+            <div class="practical-title">3. Student Registration Form</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code3')">Show/Hide Code</button>
+            <div id="code3" class="code-snippet">&lt;form action="#" method="get" class="border p-3 rounded"&gt;
+                &lt;label&gt;Name:&lt;/label&gt; &lt;input type="text" name="name" class="form-control"&gt;
+                &lt;label&gt;Roll No:&lt;/label&gt; &lt;input type="number" name="roll" class="form-control"&gt;
+                &lt;label&gt;Email:&lt;/label&gt; &lt;input type="email" name="email" class="form-control"&gt;
+                &lt;label&gt;Mobile:&lt;/label&gt; &lt;input type="tel" name="mobile" class="form-control"&gt;
+                &lt;label&gt;Gender:&lt;/label&gt; &lt;br&gt;
+                &lt;input type="radio" name="gender" value="male"&gt; Male
+                &lt;input type="radio" name="gender" value="female"&gt; Female &lt;br&gt;
+                &lt;label&gt;Hobbies:&lt;/label&gt; &lt;br&gt;
+                &lt;input type="checkbox" name="hobby" value="reading"&gt; Reading
+                &lt;input type="checkbox" name="hobby" value="sports"&gt; Sports &lt;br&gt;
+                &lt;label&gt;Feedback:&lt;/label&gt; &lt;textarea class="form-control"&gt;&lt;/textarea&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Submit&lt;/button&gt;
+                &lt;button type="reset" class="btn btn-secondary"&gt;Reset&lt;/button&gt;
+                &lt;/form&gt;</div>
+            <div class="output-heading">Output:</div>
+            <form action="#" method="get" class="border p-3 rounded">
+                <div class="mb-2"><label>Name:</label> <input type="text" name="name" class="form-control"
+                        placeholder="Enter Name"></div>
+                <div class="mb-2"><label>Roll No:</label> <input type="number" name="roll" class="form-control"></div>
+                <div class="mb-2"><label>Email:</label> <input type="email" name="email" class="form-control"></div>
+                <div class="mb-2"><label>Mobile:</label> <input type="tel" name="mobile" class="form-control"></div>
+                <div class="mb-2"><label>Gender:</label> <br> <input type="radio" name="gender" value="male"> Male
+                    <input type="radio" name="gender" value="female"> Female</div>
+                <div class="mb-2"><label>Hobbies:</label> <br> <input type="checkbox" name="hobby" value="reading">
+                    Reading <input type="checkbox" name="hobby" value="sports"> Sports</div>
+                <div class="mb-2"><label>Feedback:</label> <textarea class="form-control"></textarea></div>
+                <button type="submit" class="btn btn-primary">Submit</button> <button type="reset"
+                    class="btn btn-secondary">Reset</button>
+            </form>
+        </div>
+
+        <!-- Practical 4 -->
+        <div id="p4" class="practical-codepen">
+            <div class="practical-title">4. Embed Video</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code4')">Show/Hide Code</button>
+            <div id="code4" class="code-snippet">&lt;video width="320" height="240" controls class="border"&gt;
+                &lt;source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"&gt;
+                Your browser does not support the video tag.
+                &lt;/video&gt;</div>
+            <div class="output-heading">Output:</div>
+            <video width="320" height="240" controls class="border">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Practical 5 -->
+        <div id="p5" class="practical-codepen">
+            <div class="practical-title">5. SVG Square (Yellow Fill, Blue Stroke)</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code5')">Show/Hide Code</button>
+            <div id="code5" class="code-snippet">&lt;svg width="150" height="150"&gt;
+                &lt;rect x="25" y="25" width="100" height="100"
+                style="fill:yellow;stroke:blue;stroke-width:5;opacity:1" /&gt;
+                &lt;/svg&gt;</div>
+            <div class="output-heading">Output:</div>
+            <svg width="150" height="150">
+                <rect x="25" y="25" width="100" height="100" style="fill:yellow;stroke:blue;stroke-width:5;opacity:1" />
+            </svg>
+        </div>
+
+        <!-- Practical 6 -->
+        <div id="p6" class="practical-codepen">
+            <div class="practical-title">6. SVG Star</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code6')">Show/Hide Code</button>
+            <div id="code6" class="code-snippet">&lt;svg width="200" height="200"&gt;
+                &lt;polygon points="100,10 40,198 190,78 10,78 160,198"
+                style="fill:orange;stroke:purple;stroke-width:2;fill-rule:nonzero;"/&gt;
+                &lt;/svg&gt;</div>
+            <div class="output-heading">Output:</div>
+            <svg width="200" height="200">
+                <polygon points="100,10 40,198 190,78 10,78 160,198"
+                    style="fill:orange;stroke:purple;stroke-width:2;fill-rule:nonzero;" />
+            </svg>
+        </div>
+
+        <!-- Practical 7 -->
+        <div id="p7" class="practical-codepen">
+            <div class="practical-title">7. External CSS (Header 150%, P Arial Bold)</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code7')">Show/Hide Code</button>
+            <div id="code7" class="code-snippet">h3 { font-size: 150%; font-family: normal; }
+                p { font-family: Arial; font-weight: bold; }</div>
+            <div class="output-heading">Output:</div>
+            <h3 style="font-size: 150%; font-family: normal;">This is a Header (150%)</h3>
+            <p style="font-family: Arial; font-weight: bold;">This is a paragraph in Arial Bold.</p>
+        </div>
+
+        <!-- Practical 8 -->
+        <div id="p8" class="practical-codepen">
+            <div class="practical-title">8. CSS Table (Odd Yellow / Even Green)</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code8')">Show/Hide Code</button>
+            <div id="code8" class="code-snippet">tr:nth-child(even) { background-color: lightgreen; }
+                tr:nth-child(odd) { background-color: yellow; }</div>
+            <div class="output-heading">Output:</div>
+            <table class="prac8-table">
+                <tr>
+                    <td>Row 1</td>
+                    <td>Col 2</td>
+                    <td>Col 3</td>
+                </tr>
+                <tr>
+                    <td>Row 2</td>
+                    <td>Col 2</td>
+                    <td>Col 3</td>
+                </tr>
+                <tr>
+                    <td>Row 3</td>
+                    <td>Col 2</td>
+                    <td>Col 3</td>
+                </tr>
+                <tr>
+                    <td>Row 4</td>
+                    <td>Col 2</td>
+                    <td>Col 3</td>
+                </tr>
+                <tr>
+                    <td>Row 5</td>
+                    <td>Col 2</td>
+                    <td>Col 3</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Practical 9 -->
+        <div id="p9" class="practical-codepen">
+            <div class="practical-title">9. CSS Links Hover</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code9')">Show/Hide Code</button>
+            <div id="code9" class="code-snippet">a { color: blue; text-decoration: none; }
+                a:hover { background-color: yellow; }</div>
+            <div class="output-heading">Output:</div>
+            <p>Hover over this link: <a href="#" class="prac9-link">Demo Link</a></p>
+        </div>
+
+        <!-- Practical 10 -->
+        <div id="p10" class="practical-codepen">
+            <div class="practical-title">10. Animation Keyframe</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code10')">Show/Hide Code</button>
+            <div id="code10" class="code-snippet">@keyframes moveLeft {
+                from { left: 0; }
+                to { left: 90%; }
+                }
+                .box { animation: moveLeft 3s infinite alternate; position: relative; }</div>
+            <div class="output-heading">Output:</div>
+            <div class="move-left-box"></div>
+        </div>
+
+        <!-- Practical 11 -->
+        <div id="p11" class="practical-codepen">
+            <div class="practical-title">11. CSS Transforms</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code11')">Show/Hide Code</button>
+            <div id="code11" class="code-snippet">.rotate:hover { transform: rotate(45deg); }
+                .scale:hover { transform: scale(1.5); }
+                .scaleX:hover { transform: scaleX(1.5); }</div>
+            <div class="output-heading">Output:</div>
+            <div class="transform-box rotate">Rotate</div>
+            <div class="transform-box scale">Scale</div>
+            <div class="transform-box scaleX">ScaleX</div>
+            <div class="transform-box scaleY">ScaleY</div>
+        </div>
+
+        <!-- Practical 12 -->
+        <div id="p12" class="practical-codepen">
+            <div class="practical-title">12. CSS Pagination</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code12')">Show/Hide Code</button>
+            <div id="code12" class="code-snippet">.pagination a {
+                color: black; float: left; padding: 8px 16px; border: 1px solid #ddd;
+                }
+                .pagination a.active { background-color: #4CAF50; color: white; }</div>
+            <div class="output-heading">Output:</div>
+            <div class="custom-pagination">
+                <a href="#">&laquo;</a><a href="#">1</a><a href="#" class="active">2</a><a href="#">3</a><a
+                    href="#">&raquo;</a>
+            </div>
+        </div>
+
+        <!-- Practical 13 -->
+        <div id="p13" class="practical-codepen">
+            <div class="practical-title">13. Bootstrap Jumbotron</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code13')">Show/Hide Code</button>
+            <div id="code13" class="code-snippet">&lt;div class="mt-4 p-5 bg-primary text-white rounded"&gt;
+                &lt;h1&gt;Full-width Jumbotron&lt;/h1&gt;
+                &lt;p&gt;Jumbotron specifies a big box for getting extra attention...&lt;/p&gt;
+                &lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="mt-4 p-5 bg-primary text-white rounded">
+                <h1>Full-width Jumbotron</h1>
+                <p>Jumbotron specifies a big box for getting extra attention to some special content.</p>
+                <button class="btn btn-light">Learn More</button>
+            </div>
+        </div>
+
+        <!-- Practical 14 -->
+        <div id="p14" class="practical-codepen">
+            <div class="practical-title">14. Bootstrap Typography</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code14')">Show/Hide Code</button>
+            <div id="code14" class="code-snippet">&lt;h1 class="display-1"&gt;Display 1&lt;/h1&gt;
+                &lt;p class="lead"&gt;Lead Paragraph&lt;/p&gt;
+                &lt;mark&gt;Highlight&lt;/mark&gt;
+                &lt;blockquote class="blockquote"&gt;Blockquote&lt;/blockquote&gt;</div>
+            <div class="output-heading">Output:</div>
+            <h1 class="display-1">Display 1</h1>
+            <p class="lead">This is a lead paragraph.</p>
+            <p>You can use the mark tag to <mark>highlight</mark> text.</p>
+            <blockquote class="blockquote">
+                <p>A well-known quote.</p>
+            </blockquote>
+        </div>
+
+        <!-- Practical 15 -->
+        <div id="p15" class="practical-codepen">
+            <div class="practical-title">15. Bootstrap Alerts</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code15')">Show/Hide Code</button>
+            <div id="code15" class="code-snippet">&lt;div class="alert alert-success"&gt;Success&lt;/div&gt;
+                &lt;div class="alert alert-danger"&gt;Danger&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="alert alert-success"><strong>Success!</strong> Indicates a successful or positive action.</div>
+            <div class="alert alert-danger"><strong>Danger!</strong> Indicates a dangerous or potentially negative
+                action.</div>
+        </div>
+
+        <!-- Practical 16 -->
+        <div id="p16" class="practical-codepen">
+            <div class="practical-title">16. Bootstrap Flex</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code16')">Show/Hide Code</button>
+            <div id="code16" class="code-snippet">&lt;div class="d-flex p-2"&gt;
+                &lt;div&gt;Flex item 1&lt;/div&gt;&lt;div&gt;Flex item 2&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="d-flex justify-content-end p-2"&gt;...&lt;/div&gt;</div>
+            <div class="output-heading">Output:</div>
+            <div class="d-flex p-2 bg-secondary text-white mb-2">
+                <div class="p-2 bg-info">Flex item 1</div>
+                <div class="p-2 bg-warning">Flex item 2</div>
+            </div>
+            <div class="d-flex justify-content-end p-2 bg-secondary text-white">
+                <div class="p-2 bg-primary">Flex item 3 (End)</div>
+            </div>
+        </div>
+
+        <!-- Practical 17 -->
+        <div id="p17" class="practical-codepen">
+            <div class="practical-title">17. Bootstrap Validation</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code17')">Show/Hide Code</button>
+            <div id="code17" class="code-snippet">&lt;form class="needs-validation" novalidate&gt;
+                &lt;input type="text" class="form-control" required&gt;
+                &lt;div class="invalid-feedback"&gt;Error Msg&lt;/div&gt;
+                &lt;button type="submit"&gt;Submit&lt;/button&gt;
+                &lt;/form&gt;
+                &lt;script&gt;
+                // JS to add 'was-validated' class on submit
+                &lt;/script&gt;</div>
+            <div class="output-heading">Output:</div>
+            <form class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6"><label class="form-label">Username</label><input type="text" class="form-control"
+                        required></div>
+                <div class="col-12"><button class="btn btn-primary" type="submit">Submit form</button></div>
+            </form>
+            <script>(function () { 'use strict'; var forms = document.querySelectorAll('.needs-validation'); Array.prototype.slice.call(forms).forEach(function (form) { form.addEventListener('submit', function (event) { if (!form.checkValidity()) { event.preventDefault(); event.stopPropagation(); } form.classList.add('was-validated'); }, false); }); })()</script>
+        </div>
+
+        <!-- Practical 18 -->
+        <div id="p18" class="practical-codepen">
+            <div class="practical-title">18. JS Bubble Sort</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code18')">Show/Hide Code</button>
+            <div id="code18" class="code-snippet">let arr = [64, 34, 25, 12, 22, 11, 90];
+                for (let i = 0; i &lt; n-1; i++) {
+                for (let j = 0; j &lt; n-i-1; j++) {
+                if (arr[j] &lt; arr[j+1]) { // Descending
+                let temp = arr[j]; arr[j] = arr[j+1]; arr[j+1] = temp;
+                }
+                }
+                }</div>
+            <div class="output-heading">Output:</div>
+            <button onclick="bubbleSort()" class="btn btn-success mb-2">Run Sort</button>
+            <div id="sortOutput" class="border p-2">Original: [64, 34, 25, 12, 22, 11, 90]</div>
+            <script>
+                function bubbleSort() {
+                    let arr = [64, 34, 25, 12, 22, 11, 90];
+                    let n = arr.length;
+                    for (let i = 0; i < n - 1; i++) { for (let j = 0; j < n - i - 1; j++) { if (arr[j] < arr[j + 1]) { let temp = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = temp; } } }
+                    document.getElementById('sortOutput').innerHTML += "<br>Sorted (Desc): " + arr.join(", ");
+                }
+            </script>
+        </div>
+
+        <!-- Practical 19 -->
+        <div id="p19" class="practical-codepen">
+            <div class="practical-title">19. JS Days Left Birthday</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code19')">Show/Hide Code</button>
+            <div id="code19" class="code-snippet">let today = new Date();
+                let bday = new Date(input);
+                bday.setFullYear(today.getFullYear());
+                let diff = bday.getTime() - today.getTime();
+                let days = Math.ceil(diff / (1000 * 3600 * 24));</div>
+            <div class="output-heading">Output:</div>
+            <input type="date" id="bdayInput" class="form-control mb-2">
+            <button onclick="calculateDays()" class="btn btn-info text-white">Calculate</button>
+            <p id="bdayOutput" class="mt-2"></p>
+            <script>
+                function calculateDays() {
+                    let input = document.getElementById('bdayInput').value;
+                    if (!input) return;
+                    let today = new Date();
+                    let bday = new Date(input);
+                    bday.setFullYear(today.getFullYear());
+                    if (today > bday) bday.setFullYear(today.getFullYear() + 1);
+                    let diff = bday.getTime() - today.getTime();
+                    let days = Math.ceil(diff / (1000 * 3600 * 24));
+                    document.getElementById('bdayOutput').innerText = days + " days left!";
+                }
+            </script>
+        </div>
+
+        <!-- Practical 20 -->
+        <div id="p20" class="practical-codepen">
+            <div class="practical-title">20. JS Mouse Events</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code20')">Show/Hide Code</button>
+            <div id="code20" class="code-snippet">h4.onmouseover = function() { this.style.color = 'yellow'; }
+                input.onkeydown = function(e) {
+                if(['a','e','i','o','u'].includes(e.key)) alert("Vowel!");
+                }</div>
+            <div class="output-heading">Output:</div>
+            <h4 id="mouseHeading" onmouseover="this.style.color='yellow'" onmouseout="this.style.color='black'">Hover Me
+                (Color Change)</h4>
+            <div id="mouseDemoArea">Focus input and press keys:<br><input type="text" id="keyInput"
+                    class="form-control"><span id="keyResult"></span></div>
+            <script>
+                document.getElementById('keyInput').addEventListener('keydown', function (e) {
+                    document.getElementById('keyResult').innerHTML = "Key Code: " + e.keyCode;
+                    if (['a', 'e', 'i', 'o', 'u'].includes(e.key.toLowerCase())) alert("Vowel Pressed!");
+                });
+                document.getElementById('keyInput').addEventListener('keyup', function () {
+                    document.getElementById('mouseDemoArea').style.backgroundColor = 'lightblue';
+                    setTimeout(() => document.getElementById('mouseDemoArea').style.backgroundColor = '', 500);
+                });
+            </script>
+        </div>
+
+        <!-- Practical 21 -->
+        <div id="p21" class="practical-codepen">
+            <div class="practical-title">21. Login Validation</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code21')">Show/Hide Code</button>
+            <div id="code21" class="code-snippet">if(p.length < 6 || p.length> 12) alert("Error");
+                    if(/^[0-9_@]/.test(username)) alert("Error");</div>
+            <div class="output-heading">Output:</div>
+            <form id="loginForm" onsubmit="return validateLogin(event)">
+                <div class="mb-2"><label>Username</label><input type="text" id="userVal" class="form-control"></div>
+                <div class="mb-2"><label>Password</label><input type="password" id="passVal" class="form-control"></div>
+                <button class="btn btn-warning">Login</button>
+            </form>
+            <script>
+                function validateLogin(e) {
+                    e.preventDefault();
+                    let u = document.getElementById('userVal').value;
+                    let p = document.getElementById('passVal').value;
+                    if (u == "" || p == "") { alert("Cannot be blank"); return false; }
+                    if (p.length < 6 || p.length > 12) { alert("Password length err"); return false; }
+                    if (/^[0-9_@]/.test(u)) { alert("Username start err"); return false; }
+                    alert("Validation Passed!");
+                }
+            </script>
+        </div>
+
+        <!-- Practical 22 -->
+        <div id="p22" class="practical-codepen">
+            <div class="practical-title">22. ES6 Var/Let/Const</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code22')">Show/Hide Code</button>
+            <div id="code22" class="code-snippet">var a = 10;
+                if(true) { var a = 20; } // a becomes 20 (function scope)
+                let b = 10;
+                if(true) { let b = 20; } // b stays 10 (block scope)</div>
+            <div class="output-heading">Output:</div>
+            <button onclick="demoES6()" class="btn btn-secondary">Run ES6 Demo</button>
+            <div id="es6Output"></div>
+            <script>
+                function demoES6() {
+                    let out = "";
+                    var a = 10; if (true) { var a = 20; } out += "VAR: " + a + "\n";
+                    let b = 10; if (true) { let b = 20; } out += "LET: " + b + "\n";
+                    const c = 30; out += "CONST: " + c;
+                    document.getElementById('es6Output').innerText = out;
+                }
+            </script>
+        </div>
+
+        <!-- Practical 23 -->
+        <div id="p23" class="practical-codepen">
+            <div class="practical-title">23. Arrow Function</div>
+            <button class="btn btn-dark btn-toggle-code" onclick="toggleCode('code23')">Show/Hide Code</button>
+            <div id="code23" class="code-snippet">const greet = (name = "Guest") => `Hello, ${name}!`;
+                const add = (a, b) => a + b;</div>
+            <div class="output-heading">Output:</div>
+            <div id="arrowOutput"></div>
+            <script>
+                const greet = (name = "Guest") => `Hello, ${name}!`;
+                const add = (a, b) => a + b;
+                document.getElementById('arrowOutput').innerHTML = greet() + "<br>" + greet("Developers") + "<br>Sum: " + add(5, 10);
+            </script>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleCode(id) {
+            var x = document.getElementById(id);
+            if (x.style.display === "block") {
+                x.style.display = "none";
+            } else {
+                x.style.display = "block";
+            }
+        }
+        function toggleAllCode() {
+            var els = document.getElementsByClassName("code-snippet");
+            for (var i = 0; i < els.length; i++) {
+                if (els[i].style.display === "block") els[i].style.display = "none";
+                else els[i].style.display = "block";
+            }
+        }
+    </script>
+</body>
+
+</html>
